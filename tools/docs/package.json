@@ -1,0 +1,11 @@
+{
+  "name": "terminal-radar-docs",
+  "version": "1.0.0",
+  "description": "Pembuat dokumentasi terminal-radar",
+  "main": "lib.js",
+  "author": "Dimas Febrian Elvianto",
+  "dependencies": {
+    "docx": "^9.16.2"
+  },
+  "private": true
+}

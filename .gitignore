@@ -1,0 +1,13 @@
+# lingkungan & cache
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# data pribadi & rahasia — JANGAN diupload
+data/
+credentials/*.json
+*.db
+
+# dokumen hasil build (DOCX/PDF) — bangun ulang dengan tools/docs/build.bat
+/docs/

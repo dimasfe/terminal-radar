@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>terminal-radar · Disclaimer</title>
+<style>
+  :root { --bg:#050a12; --panel:#0c1626; --line:rgba(120,160,210,.18); --text:#dbe7f5; --muted:#8a9cb5; --accent:#00ffa3; }
+  html.light { --bg:#f4f7fb; --panel:#fff; --line:rgba(30,60,100,.15); --text:#142033; --muted:#55657d; --accent:#008a5a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 22px 60px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:16px; }
+  header .brand b { font-size:18px; letter-spacing:.5px; } header .brand span { color:var(--muted); font-size:13px; display:block; }
+  .langs button { background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:5px 10px; cursor:pointer; font:inherit; font-size:13px; }
+  .langs button.on { color:var(--accent); border-color:var(--accent); }
+  h1 { font-size:26px; margin:28px 0 4px; } .meta { color:var(--muted); font-size:13px; margin:0 0 20px; }
+  h2 { font-size:17px; margin:28px 0 8px; color:var(--accent); }
+  p, li { color:var(--text); } ul { padding-left: 20px; } li { margin: 4px 0; }
+  .note { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:12px 16px; margin:16px 0; }
+  nav.toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 18px; font-size:14px; }
+  nav.toc ol { margin:6px 0; padding-left:20px; }
+  a { color:var(--accent); } .refs li { font-size:13.5px; }
+  section[data-lang] { display:none; } section[data-lang].on { display:block; }
+  footer { margin-top:36px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:13px; }
+</style>
+<script>
+  // tema & bahasa mengikuti aplikasi (localStorage yang sama)
+  try { if (JSON.parse(localStorage.getItem("radar-prefs") || "{}").light) document.documentElement.classList.add("light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><b>terminal-radar</b><span>Sonar Scrapper · © 2026 fors.cube</span></div>
+  <div class="langs"><button data-l="en">English</button> <button data-l="id">Bahasa Indonesia</button> <button data-l="de">Deutsch</button></div>
+</header>
+
+<!-- ======================= ENGLISH ======================= -->
+<section data-lang="en">
+<h1>Disclaimer &amp; Legal Notice</h1>
+<p class="meta">Version 1.0 · effective 5 December 2026 · applies to terminal-radar v2.1.0 and later</p>
+<div class="note">This notice explains what terminal-radar does, which data it touches, and what remains your responsibility as the user. It is general information, <b>not legal advice</b>. If you plan to use the results commercially or at scale, have a qualified lawyer in your jurisdiction review your use.</div>
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#en-1">Purpose of the tool</a></li><li><a href="#en-2">Data sources and licences</a></li><li><a href="#en-3">Personal data</a></li>
+<li><a href="#en-4">Contacting companies</a></li><li><a href="#en-5">Website access</a></li><li><a href="#en-6">Accuracy and no warranty</a></li>
+<li><a href="#en-7">Limitation of liability</a></li><li><a href="#en-8">Third-party services and data transfers</a></li><li><a href="#en-9">Storage and security</a></li>
+<li><a href="#en-10">Changes and contact</a></li><li><a href="#en-11">Legal references</a></li></ol></nav>
+
+<h2 id="en-1">1. Purpose of the tool</h2>
+<p>terminal-radar is a desktop tool that runs on your own computer. It finds companies within a radius on a map, reads their publicly available contact details, and helps you prepare job applications. It is intended for individual job seekers. It is not a marketing or bulk-mailing service, and it sends no emails on its own.</p>
+
+<h2 id="en-2">2. Data sources and licences</h2>
+<ul>
+<li><b>OpenStreetMap.</b> Company locations and tags come from OpenStreetMap through the Overpass API. The data is © OpenStreetMap contributors and licensed under the Open Database License (ODbL) 1.0. If you publish or share a database derived from it, you must credit OpenStreetMap and share that database under the same licence.</li>
+<li><b>Nominatim and map tiles.</b> Location search uses the Nominatim service and the map uses tile.openstreetmap.org. Both are run by the OpenStreetMap Foundation under fair-use policies. Heavy or automated use beyond normal interactive use is not permitted.</li>
+<li><b>Company websites.</b> When "Crawl websites" is on, the tool opens the public home page of each company and up to four contact or careers pages. The content belongs to the website owners.</li>
+<li><b>Google services.</b> Google Sheets (and, if ever enabled, Google Places) are used under Google's own terms of service, with your own account and credentials.</li>
+</ul>
+
+<h2 id="en-3">3. Personal data</h2>
+<p>Most results are company data. Some are personal data, however, for example an email address such as <i>firstname.lastname@company.com</i>, or the name of a sole trader. Whoever collects and uses that data is responsible for it. When you run the tool, that person is <b>you</b> (the "controller").</p>
+<ul>
+<li><b>European Union / Germany.</b> The General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and the German Federal Data Protection Act (BDSG) apply when you process personal data of people in the EU (Art. 3 GDPR). The likely lawful basis for an application is legitimate interest (Art. 6(1)(f)). You must also respect data minimisation and storage limitation (Art. 5). When you contact someone whose data you did not receive from them, you must tell them, at the latest when you first contact them, where the data comes from (Art. 14(3)(b)). People may object (Art. 21) and ask for erasure (Art. 17). Delete their data when they ask.</li>
+<li><b>Indonesia.</b> Law No. 27 of 2022 on Personal Data Protection (UU PDP) requires a lawful basis for processing (Art. 20) and grants data subjects rights to information, correction, deletion and objection. The same practical rules apply: collect only what you need, say where you got it, and stop when asked.</li>
+<li><b>Other countries.</b> Comparable laws exist elsewhere. You are responsible for checking the law where you and the contacted people are located.</li>
+</ul>
+
+<h2 id="en-4">4. Contacting companies</h2>
+<p>Laws on unsolicited electronic messages mainly target advertising. Examples are Art. 13 of the EU ePrivacy Directive 2002/58/EC, § 7 of the German Act against Unfair Competition (UWG) and the US CAN-SPAM Act. A genuine, individual job application is generally not advertising. Sending many identical messages, or messages that offer services, can still be treated as spam. Write each application individually, to a relevant address (HR or careers where available). Do not keep contacting anyone who asks you to stop.</p>
+
+<h2 id="en-5">5. Website access</h2>
+<p>The tool reads only pages that anyone can open without logging in. It does not bypass passwords, paywalls, captchas or other access controls. Doing so could breach computer-misuse laws such as Art. 30 of Indonesia's Electronic Information and Transactions Law (UU ITE) or § 202a of the German Criminal Code. The tool limits each site to a few pages. It does <b>not</b> currently read robots.txt or website terms of use, so respecting them is your responsibility. Databases can be protected by the EU Database Directive 96/9/EC, so do not systematically copy substantial parts of someone else's database.</p>
+
+<h2 id="en-6">6. Accuracy and no warranty</h2>
+<p>All results come from public sources and automatic rules (heuristics). They can be incomplete, outdated or wrong. This applies in particular to:</p>
+<ul>
+<li>the legitimacy score;</li>
+<li>the company size estimate;</li>
+<li>the "International / National" label;</li>
+<li>the HR email detection.</li>
+</ul>
+<p>An email domain that passes the DNS check does not prove that a specific mailbox exists. A company that appears active may have closed. Check important details yourself before you rely on them. The software is provided "as is", without warranty of any kind, to the extent permitted by law.</p>
+
+<h2 id="en-7">7. Limitation of liability</h2>
+<p>To the extent permitted by applicable law, the author and fors.cube accept no liability for damage resulting from the use of the tool or of its results. This includes lost opportunities, rejected applications, data loss, and claims by third parties arising from the way you use the data. Nothing in this notice limits liability that cannot be limited by law, in particular liability for intent, gross negligence, or injury to life, body or health (cf. § 309 No. 7 German Civil Code), or mandatory consumer rights in your country.</p>
+
+<h2 id="en-8">8. Third-party services and data transfers</h2>
+<p>The app interface loads resources from external servers, so your IP address is sent to them:</p>
+<ul>
+<li>fonts from Google Fonts;</li>
+<li>the map library from unpkg.com;</li>
+<li>map tiles from tile.openstreetmap.org.</li>
+</ul>
+<p>Scans contact the Overpass and Nominatim servers and the websites being crawled. With Google Sheets enabled, results are sent to Google. Some of these providers process data outside the EU. If you need to avoid such transfers, do not use the affected features.</p>
+
+<h2 id="en-9">9. Storage and security</h2>
+<p>Results, history and settings are stored locally on your computer (in the app's <i>data</i> folder) and, if enabled, in your own Google spreadsheet. Protect your computer and your service-account key file. Never share the key file, and keep the spreadsheet restricted to the service account and the people who need it. Delete data you no longer need.</p>
+
+<h2 id="en-10">10. Changes and contact</h2>
+<p>This notice may be updated with new versions of the tool; the version and date at the top show which text applies. Questions: Instagram <a href="https://www.instagram.com/fors.cube/" target="_blank" rel="noopener">@fors.cube</a>.</p>
+
+<h2 id="en-11">11. Legal references</h2>
+<ul class="refs">
+<li>Regulation (EU) 2016/679 (GDPR) — <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Directive 2002/58/EC (ePrivacy) — <a href="https://eur-lex.europa.eu/eli/dir/2002/58/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Directive 96/9/EC (legal protection of databases) — <a href="https://eur-lex.europa.eu/eli/dir/1996/9/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Bundesdatenschutzgesetz (BDSG) — <a href="https://www.gesetze-im-internet.de/bdsg_2018/" target="_blank" rel="noopener">gesetze-im-internet.de</a></li>
+<li>§ 7 UWG (unzumutbare Belästigungen) — <a href="https://www.gesetze-im-internet.de/uwg_2004/__7.html" target="_blank" rel="noopener">gesetze-im-internet.de</a></li>
+<li>Indonesia: Law No. 27/2022 on Personal Data Protection (UU PDP); Law No. 11/2008 on Electronic Information and Transactions as amended (UU ITE)</li>
+<li>US CAN-SPAM Act — <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener">ftc.gov</a></li>
+<li>Open Database License 1.0 — <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">opendatacommons.org</a>; OpenStreetMap copyright — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></li>
+<li>OSMF usage policies: <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">Nominatim</a>, <a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener">tiles</a></li>
+</ul>
+</section>
+
+<!-- ======================= BAHASA INDONESIA ======================= -->
+<section data-lang="id">
+<h1>Disclaimer &amp; Pemberitahuan Hukum</h1>
+<p class="meta">Versi 1.0 · berlaku 5 Desember 2026 · untuk terminal-radar v2.1.0 dan seterusnya</p>
+<div class="note">Pemberitahuan ini menjelaskan apa yang dilakukan terminal-radar, data apa yang disentuhnya, dan apa yang tetap menjadi tanggung jawab Anda sebagai pengguna. Isinya informasi umum, <b>bukan nasihat hukum</b>. Jika hasilnya akan dipakai untuk keperluan komersial atau dalam jumlah besar, mintalah ahli hukum di negara Anda meninjau penggunaannya.</div>
+<nav class="toc"><b>Daftar isi</b><ol>
+<li><a href="#id-1">Tujuan aplikasi</a></li><li><a href="#id-2">Sumber data dan lisensi</a></li><li><a href="#id-3">Data pribadi</a></li>
+<li><a href="#id-4">Menghubungi perusahaan</a></li><li><a href="#id-5">Akses ke website</a></li><li><a href="#id-6">Akurasi dan tanpa jaminan</a></li>
+<li><a href="#id-7">Batasan tanggung jawab</a></li><li><a href="#id-8">Layanan pihak ketiga dan transfer data</a></li><li><a href="#id-9">Penyimpanan dan keamanan</a></li>
+<li><a href="#id-10">Perubahan dan kontak</a></li><li><a href="#id-11">Dasar hukum</a></li></ol></nav>
+
+<h2 id="id-1">1. Tujuan aplikasi</h2>
+<p>terminal-radar adalah aplikasi desktop yang berjalan di komputer Anda sendiri. Aplikasi ini mencari perusahaan dalam radius tertentu di peta, membaca kontak yang tersedia untuk publik, dan membantu Anda menyiapkan lamaran kerja. Aplikasi ini ditujukan untuk pencari kerja perorangan. Ini bukan layanan pemasaran atau pengiriman email massal, dan aplikasi tidak mengirim email sendiri.</p>
+
+<h2 id="id-2">2. Sumber data dan lisensi</h2>
+<ul>
+<li><b>OpenStreetMap.</b> Lokasi dan tag perusahaan diambil dari OpenStreetMap melalui Overpass API. Data © kontributor OpenStreetMap, dilisensikan dengan Open Database License (ODbL) 1.0. Jika Anda menerbitkan atau membagikan basis data turunannya, Anda wajib mencantumkan OpenStreetMap dan membagikan basis data itu dengan lisensi yang sama.</li>
+<li><b>Nominatim dan tile peta.</b> Pencarian lokasi memakai layanan Nominatim, dan peta memakai tile.openstreetmap.org. Keduanya dikelola OpenStreetMap Foundation dengan kebijakan penggunaan wajar. Pemakaian berat atau otomatis di luar pemakaian interaktif biasa tidak diizinkan.</li>
+<li><b>Website perusahaan.</b> Jika "Telusuri website" aktif, aplikasi membuka beranda publik setiap perusahaan dan paling banyak empat halaman kontak atau karir. Isinya milik pemilik website.</li>
+<li><b>Layanan Google.</b> Google Sheets (dan Google Places, jika diaktifkan) dipakai sesuai syarat layanan Google, dengan akun dan kredensial Anda sendiri.</li>
+</ul>
+
+<h2 id="id-3">3. Data pribadi</h2>
+<p>Sebagian besar hasil adalah data perusahaan. Tetapi sebagian merupakan data pribadi, misalnya email seperti <i>nama.depan@perusahaan.co.id</i> atau nama pemilik usaha perorangan. Pihak yang mengumpulkan dan memakai data itu bertanggung jawab atasnya. Saat Anda menjalankan aplikasi, pihak itu adalah <b>Anda</b> (pengendali data).</p>
+<ul>
+<li><b>Indonesia.</b> UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) mewajibkan dasar pemrosesan yang sah (Pasal 20) dan memberi subjek data hak atas informasi, pembetulan, penghapusan, dan keberatan. Aturan praktisnya: ambil hanya data yang perlu, sebutkan dari mana data diperoleh, dan berhenti jika diminta.</li>
+<li><b>Uni Eropa / Jerman.</b> General Data Protection Regulation (GDPR, Regulasi (UE) 2016/679) dan UU Perlindungan Data Federal Jerman (BDSG) berlaku jika Anda memproses data pribadi orang di UE (Pasal 3 GDPR). Dasar hukum yang paling mungkin untuk lamaran adalah kepentingan yang sah (Pasal 6 ayat (1) huruf f). Anda juga wajib membatasi data yang dikumpulkan dan lama penyimpanannya (Pasal 5). Jika Anda menghubungi seseorang yang datanya tidak Anda terima langsung darinya, Anda wajib memberi tahu sumber data itu paling lambat saat kontak pertama (Pasal 14 ayat (3) huruf b). Orang tersebut berhak menyatakan keberatan (Pasal 21) dan meminta datanya dihapus (Pasal 17). Hapus datanya jika diminta.</li>
+<li><b>Negara lain.</b> Undang-undang serupa berlaku di banyak negara. Anda bertanggung jawab memeriksa hukum di tempat Anda dan di tempat orang yang Anda hubungi.</li>
+</ul>
+
+<h2 id="id-4">4. Menghubungi perusahaan</h2>
+<p>Aturan tentang pesan elektronik yang tidak diminta terutama menyasar iklan. Contohnya Pasal 13 Direktif ePrivacy UE 2002/58/EC, § 7 UU Persaingan Tidak Sehat Jerman (UWG), dan CAN-SPAM Act di Amerika Serikat. Lamaran kerja yang sungguh-sungguh dan ditulis per perusahaan umumnya bukan iklan. Namun mengirim banyak pesan yang sama persis, atau pesan yang menawarkan jasa, tetap bisa dianggap spam. Tulis setiap lamaran secara khusus, kirim ke alamat yang relevan (HRD atau karir bila ada), dan jangan terus menghubungi orang yang meminta Anda berhenti.</p>
+
+<h2 id="id-5">5. Akses ke website</h2>
+<p>Aplikasi hanya membaca halaman yang bisa dibuka siapa saja tanpa login. Aplikasi tidak menembus kata sandi, paywall, captcha, atau pembatas akses lain. Melakukan hal itu bisa melanggar hukum, misalnya Pasal 30 UU Informasi dan Transaksi Elektronik (UU ITE) atau § 202a KUHP Jerman. Aplikasi membatasi beberapa halaman per website. Aplikasi <b>belum</b> membaca robots.txt maupun syarat penggunaan website, jadi menaatinya adalah tanggung jawab Anda. Basis data dapat dilindungi Direktif Basis Data UE 96/9/EC, jadi jangan menyalin bagian besar basis data milik pihak lain secara sistematis.</p>
+
+<h2 id="id-6">6. Akurasi dan tanpa jaminan</h2>
+<p>Semua hasil berasal dari sumber publik dan aturan otomatis (heuristik). Hasilnya bisa tidak lengkap, usang, atau keliru. Ini terutama berlaku untuk:</p>
+<ul>
+<li>skor legitimasi;</li>
+<li>perkiraan skala perusahaan;</li>
+<li>label "Internasional / Nasional";</li>
+<li>deteksi email HRD.</li>
+</ul>
+<p>Domain email yang lolos cek DNS tidak membuktikan kotak surat tertentu benar-benar ada. Perusahaan yang tampak aktif bisa saja sudah tutup. Periksa sendiri hal penting sebelum mengandalkannya. Perangkat lunak ini disediakan "apa adanya" tanpa jaminan apa pun, sejauh diizinkan hukum.</p>
+
+<h2 id="id-7">7. Batasan tanggung jawab</h2>
+<p>Sejauh diizinkan hukum yang berlaku, pembuat dan fors.cube tidak bertanggung jawab atas kerugian akibat penggunaan aplikasi atau hasilnya. Ini termasuk kesempatan yang hilang, lamaran yang ditolak, kehilangan data, dan tuntutan pihak ketiga yang timbul dari cara Anda memakai data. Tidak ada bagian pemberitahuan ini yang membatasi tanggung jawab yang menurut hukum tidak boleh dibatasi, terutama tanggung jawab atas kesengajaan, kelalaian berat, atau cedera pada nyawa, tubuh, atau kesehatan (lih. § 309 No. 7 KUH Perdata Jerman), atau hak konsumen yang bersifat wajib di negara Anda.</p>
+
+<h2 id="id-8">8. Layanan pihak ketiga dan transfer data</h2>
+<p>Tampilan aplikasi memuat sumber dari server luar, sehingga alamat IP Anda terkirim ke server tersebut:</p>
+<ul>
+<li>font dari Google Fonts;</li>
+<li>pustaka peta dari unpkg.com;</li>
+<li>tile peta dari tile.openstreetmap.org.</li>
+</ul>
+<p>Saat memindai, aplikasi menghubungi server Overpass dan Nominatim serta website yang ditelusuri. Jika Google Sheets aktif, hasil dikirim ke Google. Sebagian penyedia ini memproses data di luar UE. Jika Anda perlu menghindari transfer seperti itu, jangan pakai fitur yang bersangkutan.</p>
+
+<h2 id="id-9">9. Penyimpanan dan keamanan</h2>
+<p>Hasil, riwayat, dan pengaturan disimpan di komputer Anda (folder <i>data</i> aplikasi) dan, jika diaktifkan, di spreadsheet Google milik Anda. Lindungi komputer dan file kunci service account Anda. Jangan pernah membagikan file kunci itu, dan batasi akses spreadsheet hanya untuk service account dan orang yang memerlukannya. Hapus data yang tidak diperlukan lagi.</p>
+
+<h2 id="id-10">10. Perubahan dan kontak</h2>
+<p>Pemberitahuan ini dapat diperbarui bersama versi baru aplikasi; versi dan tanggal di atas menunjukkan teks yang berlaku. Pertanyaan: Instagram <a href="https://www.instagram.com/fors.cube/" target="_blank" rel="noopener">@fors.cube</a>.</p>
+
+<h2 id="id-11">11. Dasar hukum</h2>
+<ul class="refs">
+<li>UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</li>
+<li>UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik beserta perubahannya (UU ITE)</li>
+<li>Regulasi (UE) 2016/679 (GDPR) — <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Direktif 2002/58/EC (ePrivacy) — <a href="https://eur-lex.europa.eu/eli/dir/2002/58/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Direktif 96/9/EC (perlindungan hukum basis data) — <a href="https://eur-lex.europa.eu/eli/dir/1996/9/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Bundesdatenschutzgesetz (BDSG) — <a href="https://www.gesetze-im-internet.de/bdsg_2018/" target="_blank" rel="noopener">gesetze-im-internet.de</a>; § 7 UWG — <a href="https://www.gesetze-im-internet.de/uwg_2004/__7.html" target="_blank" rel="noopener">gesetze-im-internet.de</a></li>
+<li>CAN-SPAM Act (AS) — <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener">ftc.gov</a></li>
+<li>Open Database License 1.0 — <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">opendatacommons.org</a>; hak cipta OpenStreetMap — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></li>
+<li>Kebijakan OSMF: <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">Nominatim</a>, <a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener">tile peta</a></li>
+</ul>
+</section>
+
+<!-- ======================= DEUTSCH ======================= -->
+<section data-lang="de">
+<h1>Haftungsausschluss &amp; rechtliche Hinweise</h1>
+<p class="meta">Version 1.0 · gültig ab 5. Dezember 2026 · für terminal-radar ab v2.1.0</p>
+<div class="note">Diese Hinweise erklären, was terminal-radar tut, welche Daten es verarbeitet und was in Ihrer Verantwortung als Nutzer bleibt. Sie dienen der allgemeinen Information und sind <b>keine Rechtsberatung</b>. Wenn Sie die Ergebnisse gewerblich oder in großem Umfang nutzen möchten, lassen Sie Ihre Nutzung von einer Rechtsanwältin oder einem Rechtsanwalt in Ihrem Land prüfen.</div>
+<nav class="toc"><b>Inhalt</b><ol>
+<li><a href="#de-1">Zweck des Tools</a></li><li><a href="#de-2">Datenquellen und Lizenzen</a></li><li><a href="#de-3">Personenbezogene Daten</a></li>
+<li><a href="#de-4">Kontaktaufnahme mit Unternehmen</a></li><li><a href="#de-5">Zugriff auf Websites</a></li><li><a href="#de-6">Richtigkeit, keine Gewährleistung</a></li>
+<li><a href="#de-7">Haftungsbeschränkung</a></li><li><a href="#de-8">Drittdienste und Datenübermittlung</a></li><li><a href="#de-9">Speicherung und Sicherheit</a></li>
+<li><a href="#de-10">Änderungen und Kontakt</a></li><li><a href="#de-11">Rechtsgrundlagen</a></li></ol></nav>
+
+<h2 id="de-1">1. Zweck des Tools</h2>
+<p>terminal-radar ist ein Desktop-Tool, das auf Ihrem eigenen Computer läuft. Es findet Unternehmen in einem Radius auf der Karte, liest deren öffentlich zugängliche Kontaktdaten und hilft bei der Vorbereitung von Bewerbungen. Es richtet sich an einzelne Arbeitssuchende. Es ist kein Marketing- oder Massenversanddienst und versendet selbst keine E-Mails.</p>
+
+<h2 id="de-2">2. Datenquellen und Lizenzen</h2>
+<ul>
+<li><b>OpenStreetMap.</b> Standorte und Merkmale der Unternehmen stammen aus OpenStreetMap über die Overpass API. Die Daten sind © OpenStreetMap-Mitwirkende und stehen unter der Open Database License (ODbL) 1.0. Wenn Sie eine daraus abgeleitete Datenbank veröffentlichen oder weitergeben, müssen Sie OpenStreetMap nennen und diese Datenbank unter derselben Lizenz bereitstellen.</li>
+<li><b>Nominatim und Kartenkacheln.</b> Die Ortssuche nutzt den Dienst Nominatim, die Karte nutzt tile.openstreetmap.org. Beide betreibt die OpenStreetMap Foundation mit Fair-Use-Richtlinien. Eine intensive oder automatisierte Nutzung über die normale interaktive Nutzung hinaus ist nicht erlaubt.</li>
+<li><b>Unternehmenswebsites.</b> Ist „Websites durchsuchen“ aktiviert, öffnet das Tool die öffentliche Startseite jedes Unternehmens und höchstens vier Kontakt- oder Karriereseiten. Die Inhalte gehören den Website-Betreibern.</li>
+<li><b>Google-Dienste.</b> Google Sheets (und, falls aktiviert, Google Places) werden nach den Nutzungsbedingungen von Google mit Ihrem eigenen Konto und Ihren eigenen Zugangsdaten genutzt.</li>
+</ul>
+
+<h2 id="de-3">3. Personenbezogene Daten</h2>
+<p>Die meisten Ergebnisse sind Unternehmensdaten. Einige sind jedoch personenbezogen, etwa eine E-Mail-Adresse wie <i>vorname.nachname@firma.de</i> oder der Name eines Einzelunternehmers. Verantwortlich für diese Daten ist, wer sie erhebt und nutzt. Wenn Sie das Tool ausführen, sind das <b>Sie</b> (der „Verantwortliche“).</p>
+<ul>
+<li><b>Europäische Union / Deutschland.</b> Die Datenschutz-Grundverordnung (DSGVO, Verordnung (EU) 2016/679) und das Bundesdatenschutzgesetz (BDSG) gelten, wenn Sie personenbezogene Daten von Personen in der EU verarbeiten (Art. 3 DSGVO). Als Rechtsgrundlage für eine Bewerbung kommt in der Regel das berechtigte Interesse in Betracht (Art. 6 Abs. 1 lit. f). Beachten Sie Datenminimierung und Speicherbegrenzung (Art. 5). Erhalten Sie Daten nicht von der betroffenen Person selbst, müssen Sie ihr spätestens bei der ersten Kontaktaufnahme die Herkunft der Daten mitteilen (Art. 14 Abs. 3 lit. b). Betroffene können widersprechen (Art. 21) und die Löschung verlangen (Art. 17). Löschen Sie ihre Daten, wenn sie das verlangen.</li>
+<li><b>Indonesien.</b> Das Gesetz Nr. 27/2022 über den Schutz personenbezogener Daten (UU PDP) verlangt eine Rechtsgrundlage (Art. 20) und gewährt Rechte auf Auskunft, Berichtigung, Löschung und Widerspruch. Es gelten dieselben praktischen Regeln: nur das Nötige erheben, die Herkunft nennen und auf Verlangen aufhören.</li>
+<li><b>Andere Länder.</b> Vergleichbare Gesetze gibt es auch anderswo. Sie sind dafür verantwortlich, das Recht an Ihrem Standort und am Standort der kontaktierten Personen zu prüfen.</li>
+</ul>
+
+<h2 id="de-4">4. Kontaktaufnahme mit Unternehmen</h2>
+<p>Vorschriften gegen unerwünschte elektronische Nachrichten zielen vor allem auf Werbung. Beispiele sind Art. 13 der ePrivacy-Richtlinie 2002/58/EG, § 7 UWG (unzumutbare Belästigungen) und der US CAN-SPAM Act. Eine ernsthafte, individuelle Bewerbung ist in der Regel keine Werbung. Viele gleichlautende Nachrichten oder Nachrichten, die Dienstleistungen anbieten, können aber als Spam gelten. Formulieren Sie jede Bewerbung individuell und senden Sie sie an eine passende Adresse (HR oder Karriere, wenn vorhanden). Kontaktieren Sie niemanden weiter, der Sie bittet, damit aufzuhören.</p>
+
+<h2 id="de-5">5. Zugriff auf Websites</h2>
+<p>Das Tool liest nur Seiten, die jeder ohne Anmeldung öffnen kann. Es umgeht keine Passwörter, Paywalls, Captchas oder sonstigen Zugangssperren. Das könnte gegen Strafvorschriften verstoßen, etwa § 202a StGB oder Art. 30 des indonesischen Gesetzes über elektronische Informationen und Transaktionen (UU ITE). Das Tool ruft je Website nur wenige Seiten ab. Es wertet robots.txt und Nutzungsbedingungen von Websites derzeit <b>nicht</b> aus, deren Einhaltung liegt also in Ihrer Verantwortung. Datenbanken können durch die Datenbank-Richtlinie 96/9/EG geschützt sein. Entnehmen Sie daher nicht systematisch wesentliche Teile fremder Datenbanken.</p>
+
+<h2 id="de-6">6. Richtigkeit, keine Gewährleistung</h2>
+<p>Alle Ergebnisse stammen aus öffentlichen Quellen und automatischen Regeln (Heuristiken). Sie können unvollständig, veraltet oder falsch sein. Das gilt insbesondere für:</p>
+<ul>
+<li>den Seriositätswert;</li>
+<li>die Größenschätzung;</li>
+<li>die Einstufung „International / National“;</li>
+<li>die Erkennung von HR-E-Mails.</li>
+</ul>
+<p>Eine E-Mail-Domain, die die DNS-Prüfung besteht, beweist nicht, dass ein bestimmtes Postfach existiert. Ein scheinbar aktives Unternehmen kann geschlossen sein. Prüfen Sie wichtige Angaben selbst, bevor Sie sich darauf verlassen. Die Software wird, soweit gesetzlich zulässig, ohne jede Gewährleistung „wie besehen“ bereitgestellt.</p>
+
+<h2 id="de-7">7. Haftungsbeschränkung</h2>
+<p>Soweit gesetzlich zulässig, übernehmen der Autor und fors.cube keine Haftung für Schäden aus der Nutzung des Tools oder seiner Ergebnisse. Das umfasst entgangene Chancen, abgelehnte Bewerbungen, Datenverlust und Ansprüche Dritter, die sich aus Ihrer Verwendung der Daten ergeben. Unberührt bleibt die Haftung, die gesetzlich nicht beschränkt werden kann, insbesondere für Vorsatz, grobe Fahrlässigkeit sowie die Verletzung von Leben, Körper oder Gesundheit (vgl. § 309 Nr. 7 BGB), und zwingende Verbraucherrechte in Ihrem Land.</p>
+
+<h2 id="de-8">8. Drittdienste und Datenübermittlung</h2>
+<p>Die Oberfläche lädt Ressourcen von externen Servern, dabei wird Ihre IP-Adresse an diese übermittelt:</p>
+<ul>
+<li>Schriftarten von Google Fonts;</li>
+<li>die Kartenbibliothek von unpkg.com;</li>
+<li>Kartenkacheln von tile.openstreetmap.org.</li>
+</ul>
+<p>Scans kontaktieren die Overpass- und Nominatim-Server sowie die durchsuchten Websites. Bei aktiviertem Google Sheets werden Ergebnisse an Google übertragen. Einige dieser Anbieter verarbeiten Daten außerhalb der EU. Wenn Sie solche Übermittlungen vermeiden müssen, nutzen Sie die betreffenden Funktionen nicht.</p>
+
+<h2 id="de-9">9. Speicherung und Sicherheit</h2>
+<p>Ergebnisse, Verlauf und Einstellungen werden lokal auf Ihrem Computer gespeichert (Ordner <i>data</i> der App) und, falls aktiviert, in Ihrer eigenen Google-Tabelle. Schützen Sie Ihren Computer und die Schlüsseldatei des Service Accounts. Geben Sie die Schlüsseldatei niemals weiter, und beschränken Sie den Zugriff auf die Tabelle auf den Service Account und die Personen, die ihn benötigen. Löschen Sie Daten, die Sie nicht mehr brauchen.</p>
+
+<h2 id="de-10">10. Änderungen und Kontakt</h2>
+<p>Diese Hinweise können mit neuen Versionen des Tools aktualisiert werden; Version und Datum oben zeigen, welcher Text gilt. Fragen: Instagram <a href="https://www.instagram.com/fors.cube/" target="_blank" rel="noopener">@fors.cube</a>.</p>
+
+<h2 id="de-11">11. Rechtsgrundlagen</h2>
+<ul class="refs">
+<li>Verordnung (EU) 2016/679 (DSGVO) — <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Richtlinie 2002/58/EG (ePrivacy) — <a href="https://eur-lex.europa.eu/eli/dir/2002/58/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Richtlinie 96/9/EG (rechtlicher Schutz von Datenbanken) — <a href="https://eur-lex.europa.eu/eli/dir/1996/9/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+<li>Bundesdatenschutzgesetz (BDSG) — <a href="https://www.gesetze-im-internet.de/bdsg_2018/" target="_blank" rel="noopener">gesetze-im-internet.de</a>; § 7 UWG — <a href="https://www.gesetze-im-internet.de/uwg_2004/__7.html" target="_blank" rel="noopener">gesetze-im-internet.de</a></li>
+<li>Indonesien: Gesetz Nr. 27/2022 (UU PDP); Gesetz Nr. 11/2008 in geänderter Fassung (UU ITE)</li>
+<li>US CAN-SPAM Act — <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener">ftc.gov</a></li>
+<li>Open Database License 1.0 — <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">opendatacommons.org</a>; OpenStreetMap-Urheberrecht — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></li>
+<li>OSMF-Richtlinien: <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">Nominatim</a>, <a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener">Kartenkacheln</a></li>
+</ul>
+</section>
+
+<footer>terminal-radar · Dimas Febrian Elvianto · <a href="https://www.instagram.com/fors.cube/" target="_blank" rel="noopener">© 2026 fors.cube</a></footer>
+</div>
+<script>
+  const pick = (l) => {
+    document.querySelectorAll("section[data-lang]").forEach((s) => s.classList.toggle("on", s.dataset.lang === l));
+    document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.l === l));
+    document.documentElement.lang = l;
+    document.title = "terminal-radar · " + { en: "Disclaimer", id: "Disclaimer", de: "Haftungsausschluss" }[l];
+  };
+  const saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("radar-lang");
+  pick(["en", "id", "de"].includes(saved) ? saved : "en");
+  document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => pick(b.dataset.l)));
+</script>
+</body>
+</html>

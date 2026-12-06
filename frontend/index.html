@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>terminal-radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <header class="brand">
+      <div class="brand-mark"><span></span></div>
+      <div>
+        <h1>terminal-radar</h1>
+        <p>Sonar Scrapper</p>
+      </div>
+      <button class="icon-btn" id="btnSettings" data-i18n-title="settings" title="Settings">⚙</button>
+    </header>
+
+    <div class="sidebar-scroll">
+      <section class="card">
+        <h2><i>01</i> <span data-i18n="location">Location</span></h2>
+        <div class="search-box">
+          <input id="locQuery" type="text" data-i18n-ph="loc_ph" autocomplete="off" />
+          <button class="icon-btn" id="btnLocSearch" data-i18n-title="search">⌕</button>
+          <ul class="dropdown" id="locResults"></ul>
+        </div>
+        <div class="row">
+          <label class="field"><span>Lat</span><input id="lat" type="number" step="0.000001" /></label>
+          <label class="field"><span>Lon</span><input id="lon" type="number" step="0.000001" /></label>
+          <button class="icon-btn" id="btnMyLoc" data-i18n-title="my_loc">◎</button>
+        </div>
+        <p class="hint" id="locLabel" data-i18n="loc_hint"></p>
+        <p class="hint coverage" id="coverageHint" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2><i>02</i> Radius</h2>
+        <div class="radius-readout"><b id="radiusVal">5.0</b><span>km</span></div>
+        <input id="radius" type="range" min="0.5" max="50" step="0.5" value="5" />
+        <div class="chips small" id="radiusPresets">
+          <button data-r="1">1 km</button><button data-r="3">3 km</button><button data-r="5">5 km</button>
+          <button data-r="10">10 km</button><button data-r="25">25 km</button><button data-r="50">50 km</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><i>03</i> <span data-i18n="data_source"></span></h2>
+        <label class="toggle"><input type="checkbox" id="srcOsm" checked /><span></span>OpenStreetMap <em data-i18n="free"></em></label>
+        <label class="toggle" hidden><input type="checkbox" id="srcGoogle" /><span></span>Google Maps <em id="googleBadge" data-i18n="needs_key"></em></label>
+        <label class="toggle"><input type="checkbox" id="optCrawl" checked /><span></span><i data-i18n="crawl"></i></label>
+      </section>
+
+      <section class="card">
+        <h2><i>04</i> <span data-i18n="sector"></span></h2>
+        <div class="group open" id="grpCompany">
+          <button type="button" class="group-head"><span class="tri"></span>COMPANY<em id="sectorCount"></em></button>
+          <div class="group-body"><div class="chips" id="sectorChips"></div></div>
+        </div>
+        <label class="field full" hidden><span data-i18n="kw_label"></span>
+          <input id="keywords" type="text" data-i18n-ph="kw_ph" /></label>
+      </section>
+
+      <section class="card">
+        <h2><i>05</i> <span data-i18n="quality"></span></h2>
+        <label class="field full"><span><i data-i18n="min_score"></i> <b id="minScoreVal">45</b></span>
+          <input id="minScore" type="range" min="0" max="90" step="5" value="45" /></label>
+        <p class="hint" id="minScoreHint"></p>
+        <div class="field full"><span data-i18n="size_label"></span>
+          <div id="sizeDropdown"></div></div>
+        <label class="field full"><span data-i18n="scope_label"></span>
+          <select id="scope">
+            <option value="all" data-i18n="scope_all"></option>
+            <option value="intl" data-i18n="scope_intl"></option>
+            <option value="intl_any" data-i18n="scope_intl_any"></option>
+            <option value="national" data-i18n="scope_nat"></option>
+          </select></label>
+        <label class="toggle"><input type="checkbox" id="reqEmail" /><span></span><i data-i18n="req_email"></i></label>
+        <label class="toggle"><input type="checkbox" id="hrOnly" /><span></span><i data-i18n="hr_only"></i></label>
+        <label class="field full"><span data-i18n="max_results"></span>
+          <input id="maxResults" type="number" min="10" max="2000" value="300" /></label>
+      </section>
+
+      <section class="card">
+        <h2><i>06</i> Output</h2>
+        <label class="toggle"><input type="checkbox" id="autoSheet" checked /><span></span><i data-i18n="auto_sheet"></i></label>
+        <p class="hint" id="sheetHint" data-i18n="sheet_hint_unset"></p>
+      </section>
+    </div>
+
+    <footer class="scan-zone">
+      <div class="progress"><div id="progressBar"></div></div>
+      <button class="scan-btn" id="btnScan"><span class="pulse"></span><b id="scanLabel" data-i18n="scan_start"></b></button>
+      <div class="app-foot">
+        <button type="button" id="btnVersion" data-i18n-title="changelog_tip">v<span id="appVersion">2.1.0</span></button>
+        <a id="copyLink" href="https://www.instagram.com/fors.cube/" target="_blank" rel="noopener" title="Instagram @fors.cube">© 2026 fors.cube</a>
+      </div>
+      <div class="app-foot">
+        <a href="/static/disclaimer.html" target="_blank" rel="noopener" id="lnkDisclaimer" data-i18n="disclaimer"></a>
+        <select id="langSel" data-i18n-title="language"></select>
+      </div>
+    </footer>
+  </aside>
+
+  <div class="splitter splitter-v" id="splitV" data-i18n-title="drag_w"></div>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="map-wrap">
+      <div id="map"></div>
+      <button class="icon-btn hud-toggle" id="btnSidebar" data-i18n-title="panel">☰</button>
+
+      <div class="hud hud-tl">
+        <div class="hud-title">SONAR</div>
+        <div class="mono" id="hudCoords">—</div>
+        <div class="mono dim" id="hudPhase" data-i18n="idle"></div>
+        <div class="mono hud-timer" id="hudTimer"></div>
+      </div>
+
+      <div class="hud hud-tr stats">
+        <div><b id="stContacts">0</b><span data-i18n="st_contacts"></span></div>
+        <div class="ok"><b id="stValid">0</b><span data-i18n="st_valid"></span></div>
+        <div class="bad"><b id="stRejected">0</b><span data-i18n="st_rejected"></span></div>
+        <div><b id="stEmail">0</b><span data-i18n="st_email"></span></div>
+        <div class="hr"><b id="stHr">0</b><span data-i18n="st_hr"></span></div>
+        <div class="intl"><b id="stIntl">0</b><span>Intl</span></div>
+      </div>
+
+      <div class="hud hud-legend">
+        <div class="lg-row">
+          <span><i class="dot s1"></i><i data-i18n="sz_micro"></i></span><span><i class="dot s2"></i><i data-i18n="sz_small"></i></span>
+          <span><i class="dot s3"></i><i data-i18n="sz_medium"></i></span><span><i class="dot s4"></i><i data-i18n="sz_large"></i></span>
+        </div>
+        <div class="lg-row">
+          <span data-i18n-title="lg_new_t"><i class="lg-blip fresh"></i><i data-i18n="lg_new"></i></span>
+          <span data-i18n-title="lg_insheet_t"><i class="lg-blip insheet"></i><i data-i18n="lg_insheet"></i> <em id="cntSheet">0</em></span>
+          <span data-i18n-title="lg_known_t"><i class="lg-blip known"></i><i data-i18n="lg_known"></i> <em id="cntKnown">0</em></span>
+        </div>
+        <div class="lg-row">
+          <label><input type="checkbox" id="lyScans" checked /><i class="lg-area"></i><i data-i18n="lg_scans"></i> <em id="cntScans">0</em></label>
+          <label><input type="checkbox" id="lyHistory" checked /><i data-i18n="lg_history"></i></label>
+          <button type="button" class="lg-help" id="btnLegend" data-i18n="lg_help"></button>
+        </div>
+      </div>
+
+      <div class="hud console" id="console">
+        <div class="console-head"><span data-i18n="console"></span><button class="icon-btn tiny" id="btnConsole">–</button></div>
+        <div class="console-body" id="consoleBody"></div>
+      </div>
+
+      <aside class="detail" id="detail"></aside>
+    </div>
+
+    <div class="splitter splitter-h" id="splitH" data-i18n-title="drag_w"></div>
+
+    <section class="results">
+      <div class="results-bar">
+        <div class="tabs" id="tabs">
+          <button data-tab="results" class="active"><i data-i18n="tab_results"></i> <em id="tabCountResults">0</em></button>
+          <button data-tab="rejected"><i data-i18n="tab_rejected"></i> <em id="tabCountRejected">0</em></button>
+          <button data-tab="history" data-i18n="tab_history"></button>
+        </div>
+        <div class="score-filter" id="scoreFilter" data-i18n-title="band_filter_t">
+          <button data-band="all" class="on"><i data-i18n="band_all"></i> <em id="cntAll">0</em></button>
+          <button data-band="hi" data-i18n-title="band_hi_t"><i class="dot hi"></i>70+ <em id="cntHi">0</em></button>
+          <button data-band="mid" data-i18n-title="band_mid_t"><i class="dot mid"></i>50–69 <em id="cntMid">0</em></button>
+          <button data-band="lo" data-i18n-title="band_lo_t"><i class="dot lo"></i>&lt;50 <em id="cntLo">0</em></button>
+          <button class="info" id="btnScoreInfo" data-i18n-title="score_info_t">ⓘ</button>
+        </div>
+        <div class="tools">
+          <input id="tableFilter" type="search" data-i18n-ph="filter_ph" />
+          <button class="btn ghost danger" id="btnClearHistory" hidden data-i18n="clear_history"></button>
+          <div class="menu-wrap" id="exportMenu">
+            <button class="btn ghost" id="btnExport" type="button">⇩ <i data-i18n="export"></i> <span class="caret">▾</span></button>
+            <div class="menu">
+              <button type="button" data-fmt="csv"><b>.csv</b><small data-i18n="exp_csv"></small></button>
+              <button type="button" data-fmt="xls"><b>.xls</b><small data-i18n="exp_xls"></small></button>
+              <button type="button" data-fmt="xlsx"><b>.xlsx</b><small data-i18n="exp_xlsx"></small></button>
+              <button type="button" data-fmt="pdf"><b>.pdf</b><small data-i18n="exp_pdf"></small></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="table">
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty">
+          <div class="empty-radar"></div>
+          <p id="emptyText"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= SETTINGS ================= -->
+<dialog id="settings">
+  <form method="dialog" class="modal">
+    <header><h2 data-i18n="settings"></h2><button class="icon-btn" value="close">✕</button></header>
+    <div class="modal-body">
+      <fieldset hidden>
+        <legend>Google Maps (Places API)</legend>
+        <label class="field full"><span>API key <em id="keyHint"></em></span>
+          <input id="setKey" type="password" data-i18n-ph="key_ph" autocomplete="off" /></label>
+        <label class="field full"><span data-i18n="max_calls"></span>
+          <input id="setMaxCalls" type="number" min="1" max="1000" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Google Sheets</legend>
+        <ul class="checklist">
+          <li id="ckCreds"><i></i><span data-i18n="ck_creds"></span></li>
+          <li id="ckSheet"><i></i><span data-i18n="ck_sheet"></span></li>
+          <li id="ckTest"><i></i><span data-i18n="ck_test"></span></li>
+        </ul>
+        <details class="guide" id="sheetGuide" data-i18n-html="guide"></details>
+        <label class="field full"><span data-i18n="sheet_id"></span>
+          <input id="setSheet" type="text" placeholder="https://docs.google.com/spreadsheets/d/…" /></label>
+        <p class="hint" data-i18n-html="sheet_tabs_hint"></p>
+        <label class="field full"><span data-i18n="creds_path"></span>
+          <input id="setCreds" type="text" /></label>
+        <p class="hint" id="saHint"></p>
+        <button type="button" class="btn ghost" id="btnTestSheet" data-i18n="test_conn"></button>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="appearance"></legend>
+        <label class="field full"><span><i data-i18n="base_pad"></i> <b id="padVal">10</b>px</span>
+          <input id="setPad" type="range" min="4" max="24" step="1" value="10" /></label>
+        <div class="field full"><span data-i18n="accent"></span>
+          <div class="swatches" id="swatches">
+            <button type="button" data-accent="#00ffa3" style="--c:#00ffa3"></button>
+            <button type="button" data-accent="#3ad6ff" style="--c:#3ad6ff"></button>
+            <button type="button" data-accent="#ffb547" style="--c:#ffb547"></button>
+            <button type="button" data-accent="#b28cff" style="--c:#b28cff"></button>
+            <button type="button" data-accent="#ff6b9a" style="--c:#ff6b9a"></button>
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="setLight" /><span></span><i data-i18n="light"></i></label>
+      </fieldset>
+    </div>
+    <footer><button type="button" class="btn" id="btnSaveSettings" data-i18n="save"></button></footer>
+  </form>
+</dialog>
+
+<!-- ================= ARTI PENANDA ================= -->
+<dialog id="legendInfo">
+  <form method="dialog" class="modal wide">
+    <header><h2 data-i18n="legend_title"></h2><button class="icon-btn" value="close">✕</button></header>
+    <div class="modal-body" data-i18n-html="legend_body"></div>
+  </form>
+</dialog>
+
+<!-- ================= CATATAN PERUBAHAN ================= -->
+<dialog id="changelog">
+  <form method="dialog" class="modal">
+    <header><h2 data-i18n="changelog_title"></h2><button class="icon-btn" value="close">✕</button></header>
+    <div class="modal-body" id="changelogBody"></div>
+  </form>
+</dialog>
+
+<!-- ================= PENJELASAN SKOR ================= -->
+<dialog id="scoreInfo">
+  <form method="dialog" class="modal">
+    <header><h2 data-i18n="score_title"></h2><button class="icon-btn" value="close">✕</button></header>
+    <div class="modal-body" data-i18n-html="score_body"></div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/i18n-html.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

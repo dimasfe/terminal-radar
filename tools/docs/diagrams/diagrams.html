@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+body{background:#fff;margin:0;padding:20px;font-family:"Book Antiqua",serif}
+.d{display:inline-block;padding:18px;background:#fff;margin-bottom:40px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head><body>
+<div class="d" id="arch"><pre class="mermaid">
+flowchart LR
+  subgraph B["Browser · frontend/"]
+    UI["index.html<br/>style.css"]
+    JS["app.js<br/>Leaflet + RadarLayer"]
+  end
+  subgraph S["Server lokal · FastAPI (uvicorn :8000)"]
+    APP["app.py<br/>endpoint REST + SSE"]
+    PIPE["pipeline.py<br/>run_scan / _scan"]
+    SRC["sources/osm.py<br/>sources/google_places.py"]
+    ENR["enrich.py<br/>crawler + email"]
+    INT["intl.py"]
+    SCO["scoring.py"]
+    SEC["sectors.py"]
+    SH["sheets.py"]
+    EXP["export.py"]
+    DB["db.py"]
+    CFG["config.py<br/>version.py"]
+  end
+  subgraph X["Layanan luar"]
+    OV[("Overpass API<br/>OpenStreetMap")]
+    NOM[("Nominatim<br/>geocoding")]
+    WEB[("Website<br/>perusahaan")]
+    DNS[("DNS MX")]
+    GS[("Google Sheets API")]
+  end
+  SQL[("data/companies.db<br/>SQLite")]
+  SET[("data/settings.json")]
+  JS -- "fetch / SSE" --> APP
+  APP --> PIPE
+  PIPE --> SRC --> OV
+  PIPE --> ENR --> WEB
+  ENR --> DNS
+  PIPE --> INT
+  PIPE --> SCO
+  PIPE --> SEC
+  PIPE --> DB --> SQL
+  PIPE --> SH --> GS
+  APP --> EXP
+  APP --> NOM
+  CFG --> SET
+</pre></div>
+
+<div class="d" id="flow1"><pre class="mermaid">
+flowchart TD
+  A(["Klik MULAI PINDAI"]) --> B["app.js payload()<br/>POST /api/scan"]
+  B --> C["resolve(sectors, subsectors)<br/>→ specs tag OSM"]
+  C --> D["osm.search()<br/>Overpass, mirror + retry"]
+  D --> E{"Ada kontak?"}
+  E -- tidak --> Z1["log: tidak ada hasil<br/>event done"]
+  E -- ya --> F["hitung jarak (haversine)<br/>buang di luar radius"]
+  F --> G["merge(): nama mirip<br/>dan jarak < 150 m"]
+  G --> H["urutkan jarak,<br/>potong max_results"]
+  H --> I["event contact<br/>(titik abu di peta)"]
+  I --> J(["lanjut ke tahap analisis"])
+</pre></div>
+<div class="d" id="flow2"><pre class="mermaid">
+flowchart TD
+  J(["process(c) paralel · Semaphore(10)"]) --> K["crawl_site()<br/>beranda + kontak + karir"]
+  K --> L["rank_emails()<br/>HRD / direksi / umum + cek MX"]
+  L --> M["intl.classify() → cakupan"]
+  M --> N["scoring.evaluate()<br/>legitimasi + skala + filter"]
+  N --> O{"Lolos?"}
+  O -- tidak --> P["event rejected"]
+  O -- ya --> Q["classify() sektor<br/>event company"]
+  P --> R["semua selesai ·<br/>catatan grup"]
+  Q --> R
+  R --> T["db.upsert()"]
+  T --> U{"auto_sheet dan<br/>Sheets siap?"}
+  U -- ya --> V["sheets.push()<br/>db.mark_synced()"]
+  U -- tidak --> W["simpan lokal saja"]
+  V --> X["db.add_scan()"]
+  W --> X
+  X --> Y(["event done + statistik"])
+</pre></div>
+
+<div class="d" id="erd"><pre class="mermaid">
+erDiagram
+  COMPANIES {
+    TEXT id PK "osm:n123 / g:ChIJ..."
+    TEXT name
+    TEXT sector
+    TEXT email
+    TEXT email_hr
+    TEXT data "JSON lengkap"
+    TEXT first_seen
+    TEXT last_seen
+    TEXT apply_status
+    TEXT applied_at
+    TEXT sheet_synced
+  }
+  SCANS {
+    INTEGER id PK
+    REAL lat
+    REAL lon
+    REAL radius_m
+    TEXT sectors
+    INTEGER contacts
+    INTEGER valid
+    TEXT created_at
+  }
+  SHEET_TAB {
+    TEXT nama_tab "satu per sektor"
+    TEXT ID_Sumber "kunci = companies.id"
+    TEXT Grup_Cabang
+    TEXT Skala "dropdown"
+    TEXT Status_Lamaran "dropdown"
+  }
+  SCANS ||--o{ COMPANIES : "menemukan (spasial, lat/lon dalam radius)"
+  COMPANIES ||--o| SHEET_TAB : "dikirim sebagai 1 baris"
+  SHEET_TAB ||--o{ SHEET_TAB : "cabang di bawah induk"
+</pre></div>
+
+<div class="d" id="sheet"><pre class="mermaid">
+flowchart TD
+  A(["sheets.push(companies)"]) --> B["kelompokkan per sektor"]
+  B --> C["_push_sector(): buka / buat tab"]
+  C --> D["get_all_values()<br/>_ensure_header()"]
+  D --> E["indeks: ID, posisi,<br/>group_keys → baris"]
+  E --> F{"ID sama atau<br/>nama sama < 150 m?"}
+  F -- ya --> G["lewati (skipped)"]
+  F -- tidak --> H{"group_keys cocok<br/>dengan baris lama?"}
+  H -- ya --> I["inserts[baris induk]<br/>Cabang dari: ..."]
+  H -- tidak --> J["grup baru → append"]
+  I --> K["insert_rows dari bawah ke atas"]
+  J --> L["append_rows"]
+  K --> M["_style(): Book Antiqua,<br/>header bold, freeze, dropdown"]
+  L --> M
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true, theme:"neutral", fontFamily:"Book Antiqua, serif", flowchart:{curve:"basis",useMaxWidth:false}, er:{useMaxWidth:false}});</script>
+</body></html>
