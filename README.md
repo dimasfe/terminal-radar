@@ -1,27 +1,27 @@
 # terminal-radar
 
 **Sonar Scrapper** — v2.1.0
-Dibuat oleh **Dimas Febrian Elvianto** · © 2026 [fors.cube](https://www.instagram.com/fors.cube/)
+Made by **Dimas Febrian Elvianto** · © 2026 [fors.cube](https://www.instagram.com/fors.cube/)
 
-Pilih satu titik di peta, tentukan radius, lalu tekan **MULAI PINDAI**. terminal-radar menyapu area itu seperti
-sonar kapal selam dan mengumpulkan perusahaan yang ada di sana: nama, telepon, email (yang dicari pertama adalah
-**email HRD**), alamat, link Google Maps, sektor, dan perkiraan jumlah karyawan. Perusahaan yang terlihat palsu atau
-sudah tidak aktif dibuang, sisanya dikirim otomatis ke **Google Sheets**, satu tab per sektor.
+Pick a point on the map, set a radius, and press **START SCAN**. terminal-radar sweeps the area like a submarine's
+sonar and collects the companies located there: name, phone, email (an **HR email** is searched for first), address,
+Google Maps link, sector, and an estimated number of employees. Companies that look fake or are no longer active are
+dropped; the rest are sent automatically to **Google Sheets**, one tab per sector.
 
-Tujuan jangka panjangnya adalah daftar HRD yang rapi untuk modul kirim CV otomatis.
+The long-term goal is a clean list of HR contacts for an automatic CV-sending module.
 
 ---
 
-## Menjalankan
+## Running
 
 ```bat
 run.bat
 ```
 
-Saat pertama dijalankan, `run.bat` membuat virtualenv, memasang dependensi, lalu membuka `http://127.0.0.1:8000`.
-Setelah memperbarui file, tutup jendela server, jalankan `run.bat` lagi, lalu tekan **Ctrl+F5** di browser.
+On first start, `run.bat` creates a virtualenv, installs the dependencies, and opens `http://127.0.0.1:8000`.
+After updating files, close the server window, run `run.bat` again, and press **Ctrl+F5** in the browser.
 
-Kalau mau manual:
+Manual setup:
 
 ```bash
 python -m venv .venv
@@ -30,147 +30,153 @@ pip install -r requirements.txt
 python -m uvicorn backend.app:app --port 8000
 ```
 
-Tes: jalankan setiap file di `tests\` dengan `.venv\Scripts\python`, misalnya `.venv\Scripts\python tests\test_enrich.py`.
+Tests: run each file in `tests\` with `.venv\Scripts\python`, for example `.venv\Scripts\python tests\test_enrich.py`.
 
-Bahasa tampilan: English (bawaan), Bahasa Indonesia, atau Deutsch, dipilih di pojok kiri bawah. Nama tab dan kolom di Google Sheets
-tidak ikut berubah.
+Interface language: English (default), Bahasa Indonesia, or Deutsch, selected in the bottom-left corner. Google Sheets
+tab and column names do not change with the language.
 
-Butuh Python 3.11 atau lebih baru. Variabel `TR_DATA_DIR` (opsional) memindahkan folder data ke lokasi lain.
+Requires Python 3.11 or newer. The optional `TR_DATA_DIR` variable moves the data folder elsewhere.
 
-## Alur singkat
+## Quick workflow
 
-1. **Lokasi**: cari nama tempat, klik peta, atau seret titik pusat. Radius 0,5–50 km.
-2. **Sektor**: pilih chip di grup **COMPANY**. Hotel & F&B punya dropdown sub-kategori.
-3. **Filter**: skor legitimasi minimum (default 45), skala, cakupan (internasional/nasional), wajib email/HRD.
-4. **Pindai**: log sinyal menampilkan setiap tahap. Hasil langsung masuk tabel, peta, riwayat lokal, dan Google Sheets.
-5. **Ekspor**: tombol **Ekspor ▾** → `.csv`, `.xls`, `.xlsx`, atau `.pdf`.
+1. **Location**: search for a place, click the map, or drag the center point. Radius 0.5–50 km.
+2. **Sector**: pick chips in the **COMPANY** group. Hotel & F&B has a sub-category dropdown.
+3. **Filters**: minimum legitimacy score (default 45), company size, scope (international/national), email/HR email required.
+4. **Scan**: the Signal Log shows every step. Results appear right away in the table, on the map, in the local history, and in Google Sheets.
+5. **Export**: the **Export ▾** button → `.csv`, `.xls`, `.xlsx`, or `.pdf`.
 
-## Arti penanda di peta
+## Map markers
 
-Penjelasan lengkap ada di tombol **ⓘ Arti penanda** pada legenda peta.
+The full explanation is behind the **ⓘ Marker legend** button on the map legend.
 
-| Penanda | Arti |
+| Marker | Meaning |
 |---|---|
-| Titik abu / biru / hijau / oranye | Skala Mikro / Kecil / Menengah / Besar |
-| Cincin berdenyut | Hasil baru dari pindaian ini |
-| Titik dengan tanda ✓ | Sudah tercatat di Google Sheets |
-| Lingkaran kosong | Pernah ditemukan, belum ada di Sheets |
-| Bayangan ungu | Area yang sudah pernah dipindai |
-| Outline putih | Email HRD ditemukan |
+| Grey / blue / green / orange dot | Size Micro / Small / Medium / Large |
+| Pulsing ring | New result from this scan |
+| Dot with ✓ | Already recorded in Google Sheets |
+| Hollow ring | Found before, not yet in Sheets |
+| Purple shade | Area that has already been scanned |
+| White outline | HR email found |
 
-## Sumber data
+## Data sources
 
-| Sumber | Status | Catatan |
+| Source | Status | Notes |
 |---|---|---|
-| **OpenStreetMap** (Overpass API) | Aktif | Gratis, tanpa key. Banyak tempat di OSM tidak punya kontak, jadi sebagian akan ditolak. Kalau server sibuk, aplikasi pindah ke mirror lain. |
-| **Google Places API (New)** | Disembunyikan | Kodenya masih ada (`sources/google_places.py`). Berbayar per panggilan. |
+| **OpenStreetMap** (Overpass API) | Active | Free, no key. Many places in OSM have no contact details, so some will be rejected. If a server is busy, the app switches to another mirror. |
+| **Google Places API (New)** | Hidden | The code is still there (`sources/google_places.py`). Paid per call. |
 
 ## Google Sheets
 
-Panduan 10 langkah ada di **⚙ Pengaturan → Panduan setup Google Sheets**. Ringkasnya:
+A 10-step guide is in **⚙ Settings → setup guide**. In short:
 
-1. Google Cloud Console → aktifkan **Google Sheets API** dan **Google Drive API**.
-2. Buat **Service Account** → Keys → *Add key* → JSON → simpan sebagai `credentials/service_account.json`.
-   File ini rahasia: jangan dibagikan atau di-commit.
-3. Share spreadsheet ke email service account sebagai **Editor**. *General access* biarkan **Restricted**.
-4. Tempel URL spreadsheet di Pengaturan → **Tes koneksi**.
+1. Google Cloud Console → enable the **Google Sheets API** and **Google Drive API**.
+2. Create a **Service Account** → Keys → *Add key* → JSON → save it as `credentials/service_account.json`.
+   This file is secret: never share or commit it.
+3. Share the spreadsheet with the service account email as **Editor**. Leave *General access* on **Restricted**.
+4. Paste the spreadsheet URL in Settings → **Test connection**.
 
-Aturan penulisan:
+Writing rules:
 
-- Satu tab per sektor; tab dibuat otomatis, lengkap dengan header bold, font Book Antiqua, dan baris header yang di-freeze.
-- Data lama **tidak ditulis ulang**. Duplikat dikenali dari `ID Sumber`, atau dari nama yang sama dalam jarak < 150 m.
-- **Cabang** (nama, domain, LinkedIn, atau halaman karir yang sama) disisipkan sebagai baris baru tepat di bawah induknya.
-- Kolom **Skala**, **Estimasi Karyawan**, dan **Status Lamaran** berupa dropdown.
-- Sheets API gratis; kalau kena kuota per menit, aplikasi menunggu lalu mencoba lagi.
+- One tab per sector; tabs are created automatically with a bold header, Book Antiqua font, and a frozen header row.
+- Existing data is **never overwritten**. Duplicates are recognised by `ID Sumber` (source ID), or by the same name within 150 m.
+- **Branches** (same name, domain, LinkedIn, or careers page) are inserted as a new row directly below their parent.
+- The **Skala**, **Estimasi Karyawan** and **Status Lamaran** columns are dropdowns.
+- The Sheets API is free; if the per-minute quota is hit, the app waits and retries.
 
-`ID Sumber`: `osm:n123` = node OSM 123 (`w` = way, `r` = relation). Kolom ini dipakai untuk mencegah duplikat, jadi jangan diubah.
+Tab and column names stay in Indonesian (for example `Nama Perusahaan`, `ID Sumber`) whatever the interface language,
+so existing sheets keep working.
 
-## Penilaian
+`ID Sumber`: `osm:n123` = OSM node 123 (`w` = way, `r` = relation). This column prevents duplicates, so do not edit it.
 
-**Skor legitimasi 0–100.** Perusahaan langsung ditolak kalau ditandai tutup/nonaktif, tidak punya kontak sama sekali,
-atau websitenya mati/domain parkir tanpa kontak lain. Sisanya dinilai dari telepon, website aktif, email valid (cek DNS MX),
-ulasan, dan kelengkapan alamat.
-Arti warna: hijau 70+ (meyakinkan), kuning 50–69 (cukup, sebaiknya dicek), merah < 50 (meragukan).
+## Scoring
 
-**Skala** (perkiraan, bukan data resmi): Mikro 1–10, Kecil 11–50, Menengah 51–250, Besar 250+.
+**Legitimacy score 0–100.** A company is rejected outright if it is marked closed/inactive, has no contact at all,
+or its website is down/a parked domain with no other contact. The rest are scored on phone, a working website,
+a valid email (DNS MX check), reviews, and address completeness.
+Colors: green 70+ (credible), yellow 50–69 (fair, worth checking), red < 50 (doubtful).
 
-**Cakupan** dihitung dari teks website (Inggris, Jerman, Indonesia), dengan acuan: apakah perusahaan menerima pekerja asing.
+**Size** (an estimate, not official data): Micro 1–10, Small 11–50, Medium 51–250, Large 250+.
 
-| Label | Bukti |
+**Scope** is derived from the website text (English, German, Indonesian), based on one question: does the company
+hire foreign workers?
+
+| Label | Evidence |
 |---|---|
-| Internasional | sponsor visa, relokasi, EU Blue Card, bahasa kerja Inggris |
-| Internasional (indikasi) | kantor di banyak negara, situs multibahasa, PMA |
-| Nasional | wajib WNI, wajib bahasa Jerman C1, "cannot sponsor visa" |
-| Nasional (indikasi) | website dianalisis, tidak ada tanda menerima pekerja asing |
-| Tidak diketahui | tidak ada website |
+| International | visa sponsorship, relocation, EU Blue Card, English as working language |
+| International (indication) | offices in many countries, multilingual site, foreign-owned (PMA) |
+| National | Indonesian citizenship required, German C1 required, "cannot sponsor visa" |
+| National (indication) | website analysed, no sign of hiring foreign workers |
+| Unknown | no website |
 
-**Email** yang disimpan hanya HRD/rekrutmen, direksi/manajemen, dan kontak umum. Email sales, reservasi, marketing,
-alamat sistem, dan email pribadi dibuang.
+**Emails** kept are only HR/recruiting, management, and general contact addresses. Sales, reservation, marketing,
+system and personal addresses are dropped.
 
-## Struktur
+## Structure
 
 ```
 backend/
-  app.py            FastAPI: endpoint API + menyajikan UI
-  pipeline.py       alur pemindaian, streaming SSE ke browser
-  sources/osm.py    OpenStreetMap / Overpass (mirror + retry)
-  sources/google_places.py   Google Places (disembunyikan)
-  enrich.py         crawler website, penyaring email, cek MX
-  intl.py           klasifikasi internasional / nasional
-  scoring.py        skor legitimasi & estimasi skala
-  sectors.py        definisi sektor & klasifikasi
-  sheets.py         penulisan ke Google Sheets
-  export.py         ekspor CSV / XLS / XLSX / PDF
+  app.py            FastAPI: API endpoints + serves the UI
+  pipeline.py       scan flow, SSE streaming to the browser
+  sources/osm.py    OpenStreetMap / Overpass (mirrors + retry)
+  sources/google_places.py   Google Places (hidden)
+  enrich.py         website crawler, email filter, MX check
+  intl.py           international / national classification
+  scoring.py        legitimacy score & size estimate
+  sectors.py        sector definitions & classification
+  sheets.py         writing to Google Sheets
+  export.py         CSV / XLS / XLSX / PDF export
   db.py             SQLite: companies + scans
-  version.py        versi, catatan perubahan
+  version.py        version, changelog
   config.py, utils.py
 frontend/           index.html, style.css, app.js (Leaflet), i18n.js + i18n-html.js (EN/ID/DE), disclaimer.html
-data/               companies.db, settings.json
-credentials/        service_account.json (rahasia)
-docs/               panduan & dokumentasi versi terbaru; versi lama di docs/history/
-tools/docs/         pembuat dokumentasi (build.bat)
+tests/              assert-based tests, no network needed
+tools/docs/         documentation generator (build.bat), diagrams, screenshots
+data/               companies.db, settings.json            (local only, not in the repository)
+credentials/        service_account.json (secret)          (local only, not in the repository)
+docs/               generated DOCX/PDF documentation       (local only, not in the repository)
 ```
 
-## Dokumentasi
+## Documentation
 
-Di folder `docs/`:
+Generated into the `docs/` folder (in Indonesian):
 
-- `terminal-radar_Panduan-Penggunaan-v<versi>` — untuk pengguna, dilengkapi screenshot.
-- `terminal-radar_Dokumentasi-Lengkap-v<versi>` — fitur, aturan data, catatan perubahan, referensi.
-- `terminal-radar_Dokumentasi-Teknis-v<versi>` — catatan teknis pribadi: dibahas per script, dilengkapi flowchart dan ERD.
+- `terminal-radar_Panduan-Penggunaan-v<version>` — user guide with screenshots.
+- `terminal-radar_Dokumentasi-Lengkap-v<version>` — features, data rules, changelog, references.
+- `terminal-radar_Dokumentasi-Teknis-v<version>` — technical notes per script, with flowcharts and an ERD.
 
-Folder `docs/` hanya berisi dokumen versi terbaru. Setiap kali ada versi baru, dokumen lama dipindahkan ke `docs/history/`.
-Untuk membuat ulang semua dokumen, jalankan `tools/docs/build.bat` (lihat [tools/docs/README.md](tools/docs/README.md)).
+`docs/` holds only the latest version; older versions are moved to `docs/history/`. The documents are not committed
+to this repository. To build them, run `tools/docs/build.bat` (see [tools/docs/README.md](tools/docs/README.md)).
 
-## Catatan perubahan
+## Changelog
 
-| Versi | Isi |
+| Version | Changes |
 |---|---|
-| 2.1.0 | Tiga bahasa (EN bawaan, ID, DE), halaman Disclaimer, telepon lokal non-Indonesia tidak lagi +62 |
-| 2.0.8 | Pop-up ringkasan selesai pindai tampil 9 detik |
-| 2.0.7 | Sektor akhir hanya dari sektor yang dipilih (tidak ada lagi tab Manufaktur/Energi yang tak dicentang) |
-| 2.0.6 | Analisis kontak ±4x lebih cepat (regex email tersamar diperbaiki, BeautifulSoup diganti regex tag `<a>`, 30 paralel), hitungan progres di HUD |
-| 2.0.5 | Radius besar/semua sektor tidak lagi 0 hasil: query bbox, radius diperluas bertahap, galat Overpass ditampilkan jelas |
-| 2.0.4 | Riwayat tanpa batas 2.000, radius besar tidak membekukan server, hosting bersama bukan grup cabang, endpoint push manual dihapus |
-| 2.0.3 | Hasil tersimpan walau pindai dihentikan, link crawl hanya http/https, ekspor aman dari rumus Excel, server hanya untuk localhost |
-| 2.0.2 | bestellen@ bukan email HRD, menu Ekspor terbuka ke atas bila panel pendek, tes penyaring email |
-| 2.0.1 | Hak cipta fors.cube (link Instagram), tagline Sonar Scrapper, menu Ekspor terbuka ke bawah, email HRD Jerman (karriere/bewerbung/stellen) |
-| 2.0.0 | Rebrand jadi terminal-radar, panel Arti Penanda, ekspor 4 format, hapus tombol Sheets manual, hapus riwayat, nomor versi |
-| 1.5.0 | Bayangan area yang sudah dipindai, penanda status Sheets di peta |
-| 1.4.0 | Dropdown Sheets, Book Antiqua, header di-freeze, panduan setup, Google Maps disembunyikan |
-| 1.3.0 | Grup sektor COMPANY, penyaring email, satu tab per sektor, cabang di bawah induk |
-| 1.2.0 | Klasifikasi internasional / nasional |
-| 1.1.0 | Peta OSM tanpa key, timer, filter skor |
-| 1.0.0 | Rilis pertama |
+| 2.1.0 | Three languages (EN default, ID, DE), Disclaimer page, local phone numbers outside Indonesia no longer get +62 |
+| 2.0.8 | Scan summary pop-up stays for 9 seconds |
+| 2.0.7 | Final sector is always one of the selected sectors (no more unselected Manufacturing/Energy tabs) |
+| 2.0.6 | Contact analysis ~4× faster (obfuscated-email regex fixed, BeautifulSoup replaced by an `<a>` tag regex, 30 in parallel), progress count in the HUD |
+| 2.0.5 | Large radius / all sectors no longer returns 0 results: bbox query, radius expanded step by step, Overpass errors shown clearly |
+| 2.0.4 | History no longer capped at 2,000, large radius no longer freezes the server, shared hosting is not a branch group, manual push endpoint removed |
+| 2.0.3 | Results saved even when a scan is stopped, crawled links http/https only, exports safe from Excel formulas, server accepts localhost only |
+| 2.0.2 | bestellen@ is not an HR email, Export menu opens upwards when the panel is short, email filter tests |
+| 2.0.1 | fors.cube copyright (Instagram link), Sonar Scrapper tagline, Export menu opens downwards, German HR emails (karriere/bewerbung/stellen) |
+| 2.0.0 | Rebrand to terminal-radar, Marker legend panel, 4 export formats, manual Sheets button removed, clear history, version number |
+| 1.5.0 | Scanned-area shading, Sheets status markers on the map |
+| 1.4.0 | Sheets dropdowns, Book Antiqua, frozen header, setup guide, Google Maps hidden |
+| 1.3.0 | COMPANY sector group, email filter, one tab per sector, branches below their parent |
+| 1.2.0 | International / national classification |
+| 1.1.0 | Key-free OSM map, timer, score filter |
+| 1.0.0 | First release |
 
-## Etika
+## Ethics
 
-Gunakan data ini hanya untuk melamar kerja secara wajar. Nanti saat modul kirim CV dibuat, kirim email yang personal
-dengan jeda yang wajar. Email massal yang isinya sama persis mudah masuk spam dan bisa melanggar UU PDP. Crawler hanya membuka
-beberapa halaman publik di setiap website, tapi belum membaca robots.txt.
+Use this data only for reasonable job applications. When the CV-sending module is built, send personal emails at a
+reasonable pace. Mass emails with identical content easily end up as spam and can breach data protection law
+(GDPR in the EU, UU PDP in Indonesia). The crawler only opens a few public pages per website, but it does not read
+robots.txt yet.
 
-Rincian dasar hukumnya (GDPR/DSGVO, BDSG, UWG, UU PDP, UU ITE, ePrivacy, ODbL) ada di halaman **Disclaimer**
-(`frontend/disclaimer.html`, link di pojok kiri bawah aplikasi).
+The legal details (GDPR/DSGVO, BDSG, UWG, UU PDP, UU ITE, ePrivacy, ODbL) are on the **Disclaimer** page
+(`frontend/disclaimer.html`, linked in the bottom-left corner of the app).
 
 ---
 
