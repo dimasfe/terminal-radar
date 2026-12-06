@@ -178,6 +178,10 @@ robots.txt yet.
 The legal details (GDPR/DSGVO, BDSG, UWG, UU PDP, UU ITE, ePrivacy, ODbL) are on the **Disclaimer** page
 (`frontend/disclaimer.html`, linked in the bottom-left corner of the app).
 
+## License
+
+[MIT](LICENSE) © 2026 Dimas Febrian Elvianto (fors.cube)
+
 ---
 
 terminal-radar v2.1.0 · Dimas Febrian Elvianto · © 2026 [fors.cube](https://www.instagram.com/fors.cube/)
